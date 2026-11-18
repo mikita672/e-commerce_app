@@ -1,9 +1,11 @@
 package com.mdzvtt.ecommerce.repository;
 
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.mdzvtt.ecommerce.entity.Customer;
 
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
-
+    Optional<Customer> findByEmailOrMobileNumber(String email, String mobileNumber);
 }
