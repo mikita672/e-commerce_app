@@ -2,6 +2,7 @@ package com.mdzvtt.ecommerce.controller;
 
 import java.util.List;
 
+import org.springframework.beans.BeanUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -21,6 +22,8 @@ import com.mdzvtt.ecommerce.dto.LoginRequestDto;
 import com.mdzvtt.ecommerce.dto.LoginResponseDto;
 import com.mdzvtt.ecommerce.dto.RegisterRequestDto;
 import com.mdzvtt.ecommerce.dto.UserDto;
+import com.mdzvtt.ecommerce.entity.Customer;
+import com.mdzvtt.ecommerce.repository.CustomerRepository;
 import com.mdzvtt.ecommerce.util.JwtUtil;
 
 import jakarta.validation.Valid;
@@ -36,7 +39,7 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;
     private final PasswordEncoder passwordEncoder;
-    private final InMemoryUserDetailsManager inMemoryUserDetailsManager;
+    private final CustomerRepository customerRepository;
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDto> apiLogin(@RequestBody LoginRequestDto loginRequestDto) {
@@ -62,9 +65,13 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<String> registerUser(@Valid @RequestBody RegisterRequestDto registerRequestDto) {
-        inMemoryUserDetailsManager.createUser(new User(registerRequestDto.getEmail(),
-                passwordEncoder.encode(registerRequestDto.getPassword()), List.of(new SimpleGrantedAuthority("User"))));
-        return ResponseEntity.status(HttpStatus.CREATED).body("Registration successful");
+        Customer customer = new Customer();
+        BeanUtils.copyProperties(registerRequestDto, customer);
+
+        customer.setPasswordHash(passwordEncoder.encode(registerRequestDto.getPassword()));
+        customerRepository.save(customer);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body("Registration successfull");
     }
 
     private ResponseEntity<LoginResponseDto> buildErrorResponse(HttpStatus status, String message) {
