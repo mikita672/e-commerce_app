@@ -14,7 +14,6 @@ import org.springframework.security.authentication.password.CompromisedPasswordC
 import org.springframework.security.authentication.password.CompromisedPasswordDecision;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -49,9 +48,9 @@ public class AuthController {
         try {
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(loginRequestDto.username(), loginRequestDto.password()));
-            var loggedInUser = (User) authentication.getPrincipal();
+            var loggedInUser = (Customer) authentication.getPrincipal();
             var userDto = new UserDto();
-            userDto.setName(loggedInUser.getUsername());
+            BeanUtils.copyProperties(loggedInUser, userDto);
             String jwtToken = jwtUtil.genereateJwtToken(authentication);
 
             return ResponseEntity.status(HttpStatus.OK)
