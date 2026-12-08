@@ -31,13 +31,13 @@ CREATE TABLE IF NOT EXISTS customers (
     created_by VARCHAR(20) NOT NULL,
     updated_at TIMESTAMP DEFAULT NULL,
     updated_by VARCHAR(20) DEFAULT NULL,
-    UNIQUE KEY unique_email(email),
-    UNIQUE KEY unqiue_mobile_number (mobile_number)
+    UNIQUE KEY unique_email (email),
+    UNIQUE KEY unique_mobile_number (mobile_number)
 );
-CREATE TABLE IF NOT EXISTS addresses (
+CREATE TABLE IF NOT EXISTS address (
     address_id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    customer_id BIGINT NOT NULL,
-    street VARCHAR(200) NOT NULL,
+    customer_id BIGINT NOT NULL UNIQUE,
+    street VARCHAR(150) NOT NULL,
     city VARCHAR(100) NOT NULL,
     state VARCHAR(100) NOT NULL,
     postal_code VARCHAR(20) NOT NULL,
@@ -46,6 +46,5 @@ CREATE TABLE IF NOT EXISTS addresses (
     created_by VARCHAR(20) NOT NULL,
     updated_at TIMESTAMP DEFAULT NULL,
     updated_by VARCHAR(20) DEFAULT NULL,
-    UNIQUE KEY unique_customer_address (customer_id),
-    FOREIGN KEY (customer_id) REFERENCES customers (customer_id)
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE
 );

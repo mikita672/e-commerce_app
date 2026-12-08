@@ -5,24 +5,28 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Getter
 @Setter
 @Entity
-@Table(name = "addresses")
+@Table(name = "address")
 public class Address extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "address_id", nullable = false)
-    private Long addressId;
+    private Long id;
 
-    @OneToOne
+    @NotNull
+    @OneToOne(fetch = FetchType.EAGER, optional = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @Size(max = 200)
+    @Size(max = 150)
     @NotNull
-    @Column(name = "street", nullable = false, length = 200)
+    @Column(name = "street", nullable = false, length = 150)
     private String street;
 
     @Size(max = 100)
@@ -44,4 +48,5 @@ public class Address extends BaseEntity {
     @NotNull
     @Column(name = "country", nullable = false, length = 100)
     private String country;
+
 }
