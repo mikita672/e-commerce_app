@@ -23,7 +23,10 @@ import { CartProvider } from "./store/cart-context.jsx";
 import { AuthProvider } from "./store/auth-context.jsx";
 import CheckoutForm from "./components/CheckoutForm.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import Profile from "./components/Profile.jsx";
+import Profile, {
+  profileLoader,
+  profileAction,
+} from "./components/Profile.jsx";
 import Orders from "./components/Orders.jsx";
 import AdminMessages from "./components/admin/AdminMessages.jsx";
 import AdminOrders from "./components/admin/AdminOrders.jsx";
@@ -41,7 +44,12 @@ const routeDefenitions = createRoutesFromElements(
     <Route path="/products/:productId" element={<ProductDetail />} />
     <Route element={<ProtectedRoute />}>
       <Route path="/checkout" element={<CheckoutForm />} />
-      <Route path="/profile" element={<Profile />} />
+      <Route
+        path="/profile"
+        element={<Profile />}
+        loader={profileLoader}
+        action={profileAction}
+      />
       <Route path="/orders" element={<Orders />} />
       <Route path="/admin/orders" element={<AdminOrders />} />
       <Route path="/admin/messages" element={<AdminMessages />} />

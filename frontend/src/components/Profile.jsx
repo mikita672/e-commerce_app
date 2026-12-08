@@ -109,7 +109,7 @@ export default function Profile() {
               name="mobileNumber"
               type="tel"
               required
-              pattern="^\d{10}$"
+              pattern="^\d{9}$"
               title="Mobile number must be exactly 10 digits"
               value={profileData.mobileNumber}
               onChange={(e) =>
