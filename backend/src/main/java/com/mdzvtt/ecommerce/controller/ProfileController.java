@@ -1,10 +1,9 @@
 package com.mdzvtt.ecommerce.controller;
 
+import com.mdzvtt.ecommerce.dto.ProfileRequestDto;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 import com.mdzvtt.ecommerce.dto.ProfileResponseDto;
 import com.mdzvtt.ecommerce.service.IProfileService;
 
@@ -15,12 +14,19 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ProfileController {
 
-    private final IProfileService IProfileService;
+    private final IProfileService iProfileService;
 
     @GetMapping
     public ResponseEntity<ProfileResponseDto> getProfile() {
-        ProfileResponseDto responseDto = IProfileService.getProfile();
+        ProfileResponseDto responseDto = iProfileService.getProfile();
 
         return ResponseEntity.ok(responseDto);
+    }
+
+    @PutMapping
+    public ResponseEntity<ProfileResponseDto> updateProfile(@Validated @RequestBody ProfileRequestDto profileRequestDto){
+        ProfileResponseDto profileResponseDto = iProfileService.updateProfile(profileRequestDto);
+
+        return ResponseEntity.ok(profileResponseDto);
     }
 }

@@ -1,6 +1,9 @@
 package com.mdzvtt.ecommerce.service.impl;
 
+import com.mdzvtt.ecommerce.dto.ProfileRequestDto;
+import com.mdzvtt.ecommerce.entity.Address;
 import org.springframework.beans.BeanUtils;
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -25,6 +28,30 @@ public class ProfileServiceImpl implements IProfileService {
         return mapCustomerToProfileResponseDto(customer);
     }
 
+    @Override
+    public ProfileResponseDto updateProfile(ProfileRequestDto profileRequestDto){
+        Customer customer = getAuthenticatedCustomer();
+        boolean isEmailUpdated = !customer.getEmail().equals(profileRequestDto.getEmail().trim());
+        BeanUtils.copyProperties(profileRequestDto, customer);
+        Address address = customer.getAddress();
+
+        if(address == null){
+            address = new Address();
+            address.setCustomer(customer);
+        }
+
+        address.setStreet(profileRequestDto.getStreet());
+        address.setCity(profileRequestDto.getCity());
+        address.setState(profileRequestDto.getState());
+        address.setPostalCode(profileRequestDto.getCountry());
+        customer.setAddress(address);
+        customer = customerRepository.save(customer);
+        ProfileResponseDto profileResponseDto = mapCustomerToProfileResponseDto(customer);
+        profileResponseDto.setEmailUpdated(isEmailUpdated);
+
+        return profileResponseDto;
+    }
+
     private Customer getAuthenticatedCustomer() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
@@ -37,9 +64,15 @@ public class ProfileServiceImpl implements IProfileService {
         BeanUtils.copyProperties(customer, profileResponseDto);
 
         if (customer.getAddress() != null) {
-            BeanUtils.copyProperties(customer.getAddress(), profileResponseDto);
+            profileResponseDto.setStreet(customer.getAddress().getStreet());
+            profileResponseDto.setCity(customer.getAddress().getCity());
+            profileResponseDto.setState(customer.getAddress().getState());
+            profileResponseDto.setPostalCode(customer.getAddress().getPostalCode());
+            profileResponseDto.setCountry(customer.getAddress().getCountry());
         }
 
         return profileResponseDto;
     }
+
+
 }

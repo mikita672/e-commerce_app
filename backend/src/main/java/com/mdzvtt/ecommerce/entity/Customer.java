@@ -38,5 +38,4 @@ public class Customer extends BaseEntity {
 
     @OneToOne(mappedBy = "customer", cascade = CascadeType.ALL)
     private Address address;
-
 }
