@@ -29,13 +29,13 @@ public class ProfileServiceImpl implements IProfileService {
     }
 
     @Override
-    public ProfileResponseDto updateProfile(ProfileRequestDto profileRequestDto){
+    public ProfileResponseDto updateProfile(ProfileRequestDto profileRequestDto) {
         Customer customer = getAuthenticatedCustomer();
         boolean isEmailUpdated = !customer.getEmail().equals(profileRequestDto.getEmail().trim());
         BeanUtils.copyProperties(profileRequestDto, customer);
         Address address = customer.getAddress();
 
-        if(address == null){
+        if (address == null) {
             address = new Address();
             address.setCustomer(customer);
         }
@@ -43,7 +43,8 @@ public class ProfileServiceImpl implements IProfileService {
         address.setStreet(profileRequestDto.getStreet());
         address.setCity(profileRequestDto.getCity());
         address.setState(profileRequestDto.getState());
-        address.setPostalCode(profileRequestDto.getCountry());
+        address.setPostalCode(profileRequestDto.getPostalCode());
+        address.setCountry(profileRequestDto.getCountry());
         customer.setAddress(address);
         customer = customerRepository.save(customer);
         ProfileResponseDto profileResponseDto = mapCustomerToProfileResponseDto(customer);
@@ -73,6 +74,5 @@ public class ProfileServiceImpl implements IProfileService {
 
         return profileResponseDto;
     }
-
 
 }

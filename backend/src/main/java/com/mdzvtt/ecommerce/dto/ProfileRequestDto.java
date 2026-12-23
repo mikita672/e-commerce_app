@@ -7,7 +7,8 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
-@Getter @Setter
+@Getter
+@Setter
 public class ProfileRequestDto {
     @NotBlank(message = "Name is required")
     @Size(min = 5, max = 30, message = "The length of the name should be between 5 and 100 characters")
@@ -18,7 +19,7 @@ public class ProfileRequestDto {
     private String email;
 
     @NotBlank(message = "Mobile Number cannot be empty")
-    @Pattern(regexp = "^\\d{10}$", message = "Mobile number must be 10 digits")
+    @Pattern(regexp = "^\\d{9}$", message = "Mobile number must be 9 digits")
     private String mobileNumber;
 
     @NotBlank(message = "Street is required")
